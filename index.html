@@ -135,13 +135,80 @@
         </p>
       </div>
       <br/>
-      <div class="columns is-centered">
-        <img src="static/images/overview.svg" class="interpolation-image" alt="Interpolate start reference image." width="100%"/>
-      </div>
       <div>
         <center>
-          LLM-guided Task- and Affordance-Level Exploration (LLM-TALE) uses LLMs to generate task-level and affordance-level plans, directing RL to explore semantically meaningful regions.
-          It also enables multimodal affordance-level exploration using goal-conditioned value functions.
+          <img src="static/images/overview.svg" class="interpolation-image" alt="Interpolate start reference image." width="100%"/>
+          <p>
+            LLM-guided Task- and Affordance-Level Exploration (LLM-TALE) uses LLMs to generate task-level and affordance-level plans, directing RL to explore semantically meaningful regions.
+            It also enables multimodal affordance-level exploration using goal-conditioned value functions.
+          </p>
+        </center>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-widescreen">
+    <div class="rows">
+      <div class="rows is-centered">
+        <div class="row is-full-width">
+          <h2 class="title is-3">Task Planning</span></h2>
+        </div>
+      </div>
+        <br/>
+        <p>
+          LLM-TALE converts high-level task instructions into executable plans through three prompts:
+          a task-level prompt <i><strong>T</strong></i>, an affordance identifier prompt <i><strong>M</strong></i>, and an affordance planner prompt <i><strong>P</strong></i>.
+          Given a high-level description L, <i><strong>T</strong></i> yields a reusable sequence of Python primitives
+          p<sub>1:n</sub> (e.g., robot.pick(object)) that decompose the task into actions such as
+          “Pick up the cube” or “Place the box in the cupboard.”
+          Because affordance-level plans are semantically multimodal, not every valid description is physically feasible.
+          The prompt <i><strong>M</strong></i> enumerates distinct modes for each primitive p<sub>j</sub>, producing
+          language variants l<sub>f<sub>j</sub><sup>1:m</sup></sub> such as
+          “Pick the box from the side” or “Pick the box from the top.”
+          The prompt <i><strong>P</strong></i> maps each description l<sub>f<sub>j</sub><sup>i</sup></sub> to a natural-language affordance
+          f<sub>j</sub><sup>i</sup> that specifies the end-effector (EE) pose rather than precise SE(3) coordinates.
+        </p>
+
+        <center>
+          <div>
+            <img src="static/images/taskplanning.svg" class="interpolation-image" alt="Interpolate start reference image." width="80%"/>
+            <p>
+              Detailed visualization of the task planner scheme, showing the structure of prompts <i><strong>T</strong></i>, <i><strong>M</strong></i>, and <i><strong>P</strong></i>.
+            </p>
+          </div>
+        </center>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-widescreen">
+    <div class="rows">
+      <div class="rows is-centered">
+        <div class="row is-full-width">
+          <h2 class="title is-3">Online Exploration</span></h2>
+        </div>
+      </div>
+        <br/>
+        <p>
+          Our online exploration module handles multimodal affordances by turning each affordance plan f<sub>j</sub><sup>1:m</sup> into candidate goal poses g<sub>j</sub><sup>1:m</sup> and selecting among them in a value-aware, uncertainty-guided way.
+          For each primitive p<sub>j</sub>, we score every candidate g<sub>j</sub><sup>i</sup> using the value function (which estimates expected return under the current observation) and an uncertainty factor, then sample a goal from the induced distribution.
+          With a state-value function, the selection probabilities are p<sub>sel</sub>(i) &prop; exp(&beta;&nbsp;V<sub>&phi;</sub><sup>&pi;</sup>(s, g<sub>j</sub><sup>i</sup>))&nbsp;c<sub>j</sub><sup>i</sup>, and an analogous form applies when using a Q-function Q<sub>&phi;</sub>(s, a).
+          Here, &beta;&gt;0 controls how sharply high-value goals are favored, while c<sub>j</sub><sup>i</sup> manages the exploration–exploitation trade-off.
+          After sampling i &sim; p<sub>sel</sub>, we set g<sub>j</sub> &larr; g<sub>j</sub><sup>(i)</sup> and update that option’s uncertainty via c<sub>j</sub><sup>(i)</sup> &larr; max((1&minus;&alpha;)&nbsp;c<sub>j</sub><sup>(i)</sup>,&nbsp;c<sub>min</sub>), with &alpha; &isin; (0, 1) and c<sub>min</sub> as minimum uncertainty value.
+          This trades off exploration and exploitation across multiple affordance modes.
+        </p>
+
+        <center>
+          <div>
+            <img src="static/images/multimodal.svg" class="interpolation-image" alt="Interpolate start reference image." width="50%"/>
+            <p>
+              LLM-TALE explores affordance modalities based on value V and uncertainty score c.
+            </p>
+          </div>
         </center>
       </div>
     </div>
@@ -166,37 +233,45 @@
           The proportional gain is set to 1 by default, and motion is limited by maximum velocity and orientation-velocity bounds.
           For the <i>pick</i> primitive, the episode terminates when the object's displacement from its initial position exceeds a threshold.
           For the <i>transport</i> primitive, termination occurs when the positional error to the goal is below a threshold and the object is nearly static.
+          We evaluate sample efficiency by comparing our method against three baselines and an ablation of LLM-TALE: <a href=https://text-to-reward.github.io/>Text2Reward</a> (zero-shot and few-shot), <a href=https://arxiv.org/abs/2302.02948/>RLPD</a>  with 25 high-quality demonstrations, and LLM-BC (ablation of LLM-TALE where the PD-control base policy is replaced by a behavior cloning base policy).
+          These results indicate high sample efficiency for both TD3 and PPO variants of LLM-TALE, wihout requiring high-quality demonstration data.
         </p>
 
-        <video id="sim-video"
-          controls
-          muted
-          autoplay
-          loop
-          width="100%">
-          <source src="static/videos/peginsert/td3/state_env_peginsert_algo_td3_explo_seed_1/checkpoints/recording.mp4"
-                  type="video/mp4">
-        </video>
+        <p>
+        </p>
+        
         
         <center>
+          <div>
+            <img src="static/images/eval.svg" class="interpolation-image" alt="Interpolate start reference image." width="80%"/>
+          </div>
+          <video id="sim-video"
+            controls
+            muted
+            autoplay
+            loop
+            width="40%">
+            <source src="static/videos/putbox/td3/state_env_putbox_algo_td3_explo_seed_1/checkpoints/recording.mp4"
+                    type="video/mp4">
+          </video>
           <p>
             Recordings of the policies trained with LLM-TALE. You can select the algorithm, task and seed to be shown.
           </p>
           <b>Algorithm:</b>
           <div class="select is-small">   
             <select id="menu-algos" onchange="updateVideo()">
-              <option value="td3">TD3</option>
-              <option value="ppo">PPO</option>
+              <option value="td3">LLM-TALE TD3</option>
+              <option value="ppo">LLM-TALE PPO</option>
             </select>
           </div>
     
           <b>Task:</b>
           <div class="select is-small">   
             <select id="menu-tasks" onchange="updateVideo()">
+              <option value="putbox">PutBox</option>
               <option value="peginsert">PegInsert</option>
               <option value="stackcube">StackCube</option>
               <option value="pickcube">PickCube</option>
-              <option value="putbox">PutBox</option>
               <option value="opendrawer">OpenDrawer</option>
               <option value="takelid">TakeLid</option>
             </select>
@@ -241,11 +316,10 @@
           controls
           muted
           autoplay
-          loop
           width="80%">
           <source src="static/videos/putbox/real/recording.mp4"
                   type="video/mp4">
-        </video>
+          </video>
         <p>
           Zero-shot sim-to-real experiment for the <i>PutBox</i> task.
         </p>
