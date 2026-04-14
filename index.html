@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html>
+
 <head>
   <meta charset="utf-8">
-  <meta name="description"
-        content="LLM-Guided Task- and Affordance-Level Exploration in Reinforcement Learning">
+  <meta name="description" content="LLM-Guided Task- and Affordance-Level Exploration in Reinforcement Learning">
   <meta name="keywords" content="Robot Learning, Reinforcement Learning, Large Language Models">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LLM-Guided Task- and Affordance-Level Exploration in Reinforcement Learning</title>
 
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
-        rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+
   <link rel="stylesheet" href="./static/css/bulma.min.css">
   <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
   <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
   <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
-  <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="./static/css/index.css">
 
   <script src="https://kit.fontawesome.com/526bde3576.js" crossorigin="anonymous"></script>
@@ -33,187 +31,249 @@
       console.log("multi", algo, task, seed)
 
       var video = document.getElementById("sim-video");
-      video.src = "static/videos/" + 
-                  task + 
-                  "/" + 
-                  algo + 
-                  "/state_env_" + 
-                  task +
-                  "_algo_" + 
-                  algo + 
-                  "_explo_seed_" +
-                  seed +
-                  "/checkpoints/recording.mp4";
+      video.src = "static/videos/" +
+        task +
+        "/" +
+        algo +
+        "/state_env_" +
+        task +
+        "_algo_" +
+        algo +
+        "_explo_seed_" +
+        seed +
+        "/checkpoints/recording.mp4";
       video.playbackRate = 1.0;
       video.play();
     }
 
   </script>
 </head>
+
 <body>
 
-<section class="hero">
-  <div class="hero-body">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered">
-        <div class="column has-text-centered">
-          <h1 class="title is-1 publication-title">LLM-Guided Task- and Affordance-Level Exploration in Reinforcement Learning</h1>
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
           <div class="column has-text-centered">
-            <div class="publication-links">
-              <span class="link-block">
-                <a target="_blank" href="https://github.com/llm-tale/llm_tale"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fab fa-github"></i>
-                  </span>
-                  <span>Code</span>
-                  </a>
+            <h1 class="title is-1 publication-title">LLM-Guided Task- and Affordance-Level Exploration in Reinforcement
+              Learning</h1>
+            <h3 class="title is-4 publication-authors"><a target="_blank" href="https://2026.ieee-icra.org/">ICRA
+                2026</a>
+            </h3>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">
+                <a href="https://www.linkedin.com/in/jelle-luijkx/">Jelle Luijkx</a><sup>1</sup>,</span>
+              <span class="author-block">
+                <a href="https://www.linkedin.com/in/runyu-ma-833bba256/">Runyu Ma</a><sup>1</sup>,</span>
+              <span class="author-block">
+                <a href="https://www.linkedin.com/in/zlatanajanovic/">Zlatan Ajanović</a><sup>2</sup>,
               </span>
-            </div>    
+              <span class="author-block">
+                <a href="http://jenskober.de/">Jens Kober</a><sup>1</sup>
+              </span>
+            </div>
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block"><sup>1</sup>Delft University of Technology,</span>
+              <span class="author-block"><sup>2</sup>RWTH Aachen University</span>
+            </div>
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <span class="link-block">
+                  <a href="https://arxiv.org/abs/2509.16615" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="ai ai-arxiv"></i>
+                    </span>
+                    <span>PDF</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a target="_blank" href="https://github.com/llm-tale/llm_tale"
+                    class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fab fa-github"></i>
+                    </span>
+                    <span>Code</span>
+                  </a>
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<div class="columns is-centered has-text-centered">
-  <div class="column is-four-fifths">
-    <video poster="" id="mask" autoplay controls muted loop playsinline width="75%" >
-      <source src="./static/videos/llm_tale.mp4"
-            type="video/mp4">
-    </video>
-  </div>
-</div>
-
-<section class="section">
-  <div class="container is-max-desktop">
-    <!-- Abstract. -->
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Abstract</h2>
-        <div class="content has-text-justified">
-          <p>
-            Reinforcement learning (RL) is a promising approach for robotic manipulation, but it can suffer from low sample efficiency and requires extensive exploration of large state-action spaces.
-            Recent methods leverage the commonsense knowledge and reasoning abilities of large language models (LLMs) to guide exploration toward more meaningful states.
-            However, LLMs can produce plans that are semantically plausible yet physically infeasible, yielding unreliable behavior.
-            We introduce LLM-TALE, a framework that uses LLMs' planning to directly steer RL exploration.
-            LLM-TALE integrates planning at both the task level and the affordance level, improving learning efficiency by directing agents toward semantically meaningful actions.
-            Unlike prior approaches that assume optimal LLM-generated plans or rewards, LLM-TALE corrects suboptimality online and explores multimodal affordance-level plans without human supervision.
-            We evaluate LLM-TALE on pick-and-place tasks in standard RL benchmarks, observing improvements in both sample efficiency and success rates over strong baselines.
-            Real-robot experiments indicate promising zero-shot sim-to-real transfer.
-          </p>
-        </div>
-      </div>
+  <div class="columns is-centered has-text-centered">
+    <div class="column is-four-fifths">
+      <video poster="" id="mask" autoplay controls muted loop playsinline width="75%">
+        <source src="./static/videos/llm_tale.mp4" type="video/mp4">
+      </video>
     </div>
-    <!--/ Abstract. -->
   </div>
-</section>
 
-
-<section class="section">
-  <div class="container is-max-widescreen">
-
-    <div class="rows">
-
-      <div class="rows is-centered">
-        <div class="row is-full-width">
-          <h2 class="title is-3">LLM-TALE</span></h2>
+  <section class="section">
+    <div class="container is-max-desktop">
+      <!-- Abstract. -->
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              Reinforcement learning (RL) is a promising approach for robotic manipulation, but it can suffer from low
+              sample efficiency and requires extensive exploration of large state-action spaces.
+              Recent methods leverage the commonsense knowledge and reasoning abilities of large language models (LLMs)
+              to guide exploration toward more meaningful states.
+              However, LLMs can produce plans that are semantically plausible yet physically infeasible, yielding
+              unreliable behavior.
+              We introduce LLM-TALE, a framework that uses LLMs' planning to directly steer RL exploration.
+              LLM-TALE integrates planning at both the task level and the affordance level, improving learning
+              efficiency by directing agents toward semantically meaningful actions.
+              Unlike prior approaches that assume optimal LLM-generated plans or rewards, LLM-TALE corrects
+              suboptimality online and explores multimodal affordance-level plans without human supervision.
+              We evaluate LLM-TALE on pick-and-place tasks in standard RL benchmarks, observing improvements in both
+              sample efficiency and success rates over strong baselines.
+              Real-robot experiments indicate promising zero-shot sim-to-real transfer.
+            </p>
+          </div>
         </div>
       </div>
-      <div class="content has-text-justified">
-        <br/>
-        <p>
-          We introduce <i>LLM-guided Task- and Affordance-Level Exploration</i> (LLM-TALE), a method that steers exploration toward semantically meaningful regions of the state space by leveraging LLM guidance that is more reliable at higher levels of abstraction (i.e., task and affordance).
-          Because affordance-level actions are often multimodal and some modes are semantically valid yet physically infeasible, our method uses the critic’s value estimates (e.g., Q-values) to explore more promising modes and to avoid fruitless exploration of infeasible actions.
-          
-          LLM-TALE has the following features:
+      <!--/ Abstract. -->
+    </div>
+  </section>
+
+
+  <section class="section">
+    <div class="container is-max-widescreen">
+
+      <div class="rows">
+
+        <div class="rows is-centered">
+          <div class="row is-full-width">
+            <h2 class="title is-3">LLM-TALE</span></h2>
+          </div>
+        </div>
+        <div class="content has-text-justified">
+          <br />
+          <p>
+            We introduce <i>LLM-guided Task- and Affordance-Level Exploration</i> (LLM-TALE), a method that steers
+            exploration toward semantically meaningful regions of the state space by leveraging LLM guidance that is
+            more reliable at higher levels of abstraction (i.e., task and affordance).
+            Because affordance-level actions are often multimodal and some modes are semantically valid yet physically
+            infeasible, our method uses the critic’s value estimates (e.g., Q-values) to explore more promising modes
+            and to avoid fruitless exploration of infeasible actions.
+
+            LLM-TALE has the following features:
           <ul>
             <li>
-              A hierarchical, LLM-driven planning scheme that generates task-level plans and affordance-level action candidates.
+              A hierarchical, LLM-driven planning scheme that generates task-level plans and affordance-level action
+              candidates.
             </li>
             <li>
-              We present a goal-conditioned residual RL framework in which goals are derived from LLM-generated affordances, and exploration is guided by intrinsic rewards defined relative to these goals.
+              We present a goal-conditioned residual RL framework in which goals are derived from LLM-generated
+              affordances, and exploration is guided by intrinsic rewards defined relative to these goals.
             </li>
             <li>
-              We introduce critic- and uncertainty-guided affordance-level exploration over LLM-generated proposals, enabling a trade-off between exploration and exploitation across affordance modalities.
+              We introduce critic- and uncertainty-guided affordance-level exploration over LLM-generated proposals,
+              enabling a trade-off between exploration and exploitation across affordance modalities.
             </li>
           </ul>
           These components bias exploration toward semantically meaningful regions of the action space.
-          Our experiments show improved sample efficiency in sparse-reward robotic manipulation for both on- and off-policy RL, while real-world evaluations show promising zero-shot sim-to-real transfer.
-        </p>
-      </div>
-      <br/>
-      <div>
-        <center>
-          <img src="static/images/overview.svg" class="interpolation-image" alt="Interpolate start reference image." width="100%"/>
-          <p>
-            LLM-guided Task- and Affordance-Level Exploration (LLM-TALE) uses LLMs to generate task-level and affordance-level plans, directing RL to explore semantically meaningful regions.
-            It also enables multimodal affordance-level exploration using goal-conditioned value functions.
+          Our experiments show improved sample efficiency in sparse-reward robotic manipulation for both on- and
+          off-policy RL, while real-world evaluations show promising zero-shot sim-to-real transfer.
           </p>
-        </center>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container is-max-widescreen">
-    <div class="rows">
-      <div class="rows is-centered">
-        <div class="row is-full-width">
-          <h2 class="title is-3">Task Planning</span></h2>
+        </div>
+        <br />
+        <div>
+          <center>
+            <img src="static/images/overview.svg" class="interpolation-image" alt="Interpolate start reference image."
+              width="100%" />
+            <p>
+              LLM-guided Task- and Affordance-Level Exploration (LLM-TALE) uses LLMs to generate task-level and
+              affordance-level plans, directing RL to explore semantically meaningful regions.
+              It also enables multimodal affordance-level exploration using goal-conditioned value functions.
+            </p>
+          </center>
         </div>
       </div>
-        <br/>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container is-max-widescreen">
+      <div class="rows">
+        <div class="rows is-centered">
+          <div class="row is-full-width">
+            <h2 class="title is-3">Task Planning</span></h2>
+          </div>
+        </div>
+        <br />
         <p>
           LLM-TALE converts high-level task instructions into executable plans through three prompts:
-          a task-level prompt <i><strong>T</strong></i>, an affordance identifier prompt <i><strong>M</strong></i>, and an affordance planner prompt <i><strong>P</strong></i>.
+          a task-level prompt <i><strong>T</strong></i>, an affordance identifier prompt <i><strong>M</strong></i>, and
+          an affordance planner prompt <i><strong>P</strong></i>.
           Given a high-level description L, <i><strong>T</strong></i> yields a reusable sequence of Python primitives
           p<sub>1:n</sub> (e.g., robot.pick(object)) that decompose the task into actions such as
           “Pick up the cube” or “Place the box in the cupboard.”
-          Because affordance-level plans are semantically multimodal, not every valid description is physically feasible.
+          Because affordance-level plans are semantically multimodal, not every valid description is physically
+          feasible.
           The prompt <i><strong>M</strong></i> enumerates distinct modes for each primitive p<sub>j</sub>, producing
           language variants l<sub>f<sub>j</sub><sup>1:m</sup></sub> such as
           “Pick the box from the side” or “Pick the box from the top.”
-          The prompt <i><strong>P</strong></i> maps each description l<sub>f<sub>j</sub><sup>i</sup></sub> to a natural-language affordance
+          The prompt <i><strong>P</strong></i> maps each description l<sub>f<sub>j</sub><sup>i</sup></sub> to a
+          natural-language affordance
           f<sub>j</sub><sup>i</sup> that specifies the end-effector (EE) pose rather than precise SE(3) coordinates.
         </p>
 
         <center>
           <div>
-            <img src="static/images/taskplanning.svg" class="interpolation-image" alt="Interpolate start reference image." width="80%"/>
+            <img src="static/images/taskplanning.svg" class="interpolation-image"
+              alt="Interpolate start reference image." width="80%" />
             <p>
-              Detailed visualization of the task planner scheme, showing the structure of prompts <i><strong>T</strong></i>, <i><strong>M</strong></i>, and <i><strong>P</strong></i>.
+              Detailed visualization of the task planner scheme, showing the structure of prompts
+              <i><strong>T</strong></i>, <i><strong>M</strong></i>, and <i><strong>P</strong></i>.
             </p>
           </div>
         </center>
       </div>
     </div>
-  </div>
-</section>
+    </div>
+  </section>
 
-<section class="section">
-  <div class="container is-max-widescreen">
-    <div class="rows">
-      <div class="rows is-centered">
-        <div class="row is-full-width">
-          <h2 class="title is-3">Online Exploration</span></h2>
+  <section class="section">
+    <div class="container is-max-widescreen">
+      <div class="rows">
+        <div class="rows is-centered">
+          <div class="row is-full-width">
+            <h2 class="title is-3">Online Exploration</span></h2>
+          </div>
         </div>
-      </div>
-        <br/>
+        <br />
         <p>
-          Our online exploration module handles multimodal affordances by turning each affordance plan f<sub>j</sub><sup>1:m</sup> into candidate goal poses g<sub>j</sub><sup>1:m</sup> and selecting among them in a value-aware, uncertainty-guided way.
-          For each primitive p<sub>j</sub>, we score every candidate g<sub>j</sub><sup>i</sup> using the value function (which estimates expected return under the current observation) and an uncertainty factor, then sample a goal from the induced distribution.
-          With a state-value function, the selection probabilities are p<sub>sel</sub>(i) &prop; exp(&beta;&nbsp;V<sub>&phi;</sub><sup>&pi;</sup>(s, g<sub>j</sub><sup>i</sup>))&nbsp;c<sub>j</sub><sup>i</sup>, and an analogous form applies when using a Q-function Q<sub>&phi;</sub>(s, a).
-          Here, &beta;&gt;0 controls how sharply high-value goals are favored, while c<sub>j</sub><sup>i</sup> manages the exploration–exploitation trade-off.
-          After sampling i &sim; p<sub>sel</sub>, we set g<sub>j</sub> &larr; g<sub>j</sub><sup>(i)</sup> and update that option’s uncertainty via c<sub>j</sub><sup>(i)</sup> &larr; max((1&minus;&alpha;)&nbsp;c<sub>j</sub><sup>(i)</sup>,&nbsp;c<sub>min</sub>), with &alpha; &isin; (0, 1) and c<sub>min</sub> as minimum uncertainty value.
+          Our online exploration module handles multimodal affordances by turning each affordance plan
+          f<sub>j</sub><sup>1:m</sup> into candidate goal poses g<sub>j</sub><sup>1:m</sup> and selecting among them in
+          a value-aware, uncertainty-guided way.
+          For each primitive p<sub>j</sub>, we score every candidate g<sub>j</sub><sup>i</sup> using the value function
+          (which estimates expected return under the current observation) and an uncertainty factor, then sample a goal
+          from the induced distribution.
+          With a state-value function, the selection probabilities are p<sub>sel</sub>(i) &prop;
+          exp(&beta;&nbsp;V<sub>&phi;</sub><sup>&pi;</sup>(s,
+          g<sub>j</sub><sup>i</sup>))&nbsp;c<sub>j</sub><sup>i</sup>, and an analogous form applies when using a
+          Q-function Q<sub>&phi;</sub>(s, a).
+          Here, &beta;&gt;0 controls how sharply high-value goals are favored, while c<sub>j</sub><sup>i</sup> manages
+          the exploration–exploitation trade-off.
+          After sampling i &sim; p<sub>sel</sub>, we set g<sub>j</sub> &larr; g<sub>j</sub><sup>(i)</sup> and update
+          that option’s uncertainty via c<sub>j</sub><sup>(i)</sup> &larr;
+          max((1&minus;&alpha;)&nbsp;c<sub>j</sub><sup>(i)</sup>,&nbsp;c<sub>min</sub>), with &alpha; &isin; (0, 1) and
+          c<sub>min</sub> as minimum uncertainty value.
           This trades off exploration and exploitation across multiple affordance modes.
         </p>
 
         <center>
           <div>
-            <img src="static/images/multimodal.svg" class="interpolation-image" alt="Interpolate start reference image." width="50%"/>
+            <img src="static/images/multimodal.svg" class="interpolation-image" alt="Interpolate start reference image."
+              width="50%" />
             <p>
               LLM-TALE explores affordance modalities based on value V and uncertainty score c.
             </p>
@@ -221,137 +281,144 @@
         </center>
       </div>
     </div>
-  </div>
-</section>
+    </div>
+  </section>
 
-<section class="section">
-  <div class="container is-max-widescreen">
-    <div class="rows">
-      <div class="rows is-centered">
-        <div class="row is-full-width">
-          <h2 class="title is-3">Simulation Experiments</span></h2>
-        </div>
-      </div>
-      <div class="content has-text-justified">
-        <br/>
-        <p>
-          Our simulation evaluations span six tasks: three from <a href=https://sites.google.com/view/rlbench>RLBench</a> and three from <a href=https://maniskill.readthedocs.io/en/latest/index.html>ManiSkill</a>.
-          The robot end-effector is controlled with relative position or velocity commands rather than joint-space control, which simplifies the action space for language models.
-          We learn policies with a residual action space on top of base actions defined by pre-existing primitives.
-          These primitives are implemented with a PD controller that moves linearly toward the target.
-          The proportional gain is set to 1 by default, and motion is limited by maximum velocity and orientation-velocity bounds.
-          For the <i>pick</i> primitive, the episode terminates when the object's displacement from its initial position exceeds a threshold.
-          For the <i>transport</i> primitive, termination occurs when the positional error to the goal is below a threshold and the object is nearly static.
-          We evaluate sample efficiency by comparing our method against three baselines and an ablation of LLM-TALE: <a href=https://text-to-reward.github.io/>Text2Reward</a> (zero-shot and few-shot), <a href=https://arxiv.org/abs/2302.02948/>RLPD</a>  with 25 high-quality demonstrations, and LLM-BC (ablation of LLM-TALE where the PD-control base policy is replaced by a behavior cloning base policy).
-          These results indicate high sample efficiency for both TD3 and PPO variants of LLM-TALE, wihout requiring high-quality demonstration data.
-        </p>
-
-        <p>
-        </p>
-        
-        
-        <center>
-          <div>
-            <img src="static/images/eval.svg" class="interpolation-image" alt="Interpolate start reference image." width="80%"/>
+  <section class="section">
+    <div class="container is-max-widescreen">
+      <div class="rows">
+        <div class="rows is-centered">
+          <div class="row is-full-width">
+            <h2 class="title is-3">Simulation Experiments</span></h2>
           </div>
-          <video id="sim-video"
-            controls
-            muted
-            autoplay
-            loop
-            width="40%">
-            <source src="static/videos/putbox/td3/state_env_putbox_algo_td3_explo_seed_1/checkpoints/recording.mp4"
-                    type="video/mp4">
-          </video>
+        </div>
+        <div class="content has-text-justified">
+          <br />
           <p>
-            Recordings of the policies trained with LLM-TALE. You can select the algorithm, task and seed to be shown.
+            Our simulation evaluations span six tasks: three from <a
+              href=https://sites.google.com/view/rlbench>RLBench</a> and three from <a
+              href=https://maniskill.readthedocs.io/en/latest/index.html>ManiSkill</a>.
+            The robot end-effector is controlled with relative position or velocity commands rather than joint-space
+            control, which simplifies the action space for language models.
+            We learn policies with a residual action space on top of base actions defined by pre-existing primitives.
+            These primitives are implemented with a PD controller that moves linearly toward the target.
+            The proportional gain is set to 1 by default, and motion is limited by maximum velocity and
+            orientation-velocity bounds.
+            For the <i>pick</i> primitive, the episode terminates when the object's displacement from its initial
+            position exceeds a threshold.
+            For the <i>transport</i> primitive, termination occurs when the positional error to the goal is below a
+            threshold and the object is nearly static.
+            We evaluate sample efficiency by comparing our method against three baselines and an ablation of LLM-TALE:
+            <a href=https://text-to-reward.github.io />Text2Reward</a> (zero-shot and few-shot), <a
+              href=https://arxiv.org/abs/2302.02948 />RLPD</a> with 25 high-quality demonstrations, and LLM-BC (ablation
+            of LLM-TALE where the PD-control base policy is replaced by a behavior cloning base policy).
+            These results indicate high sample efficiency for both TD3 and PPO variants of LLM-TALE, wihout requiring
+            high-quality demonstration data.
           </p>
-          <b>Algorithm:</b>
-          <div class="select is-small">   
-            <select id="menu-algos" onchange="updateVideo()">
-              <option value="td3">LLM-TALE TD3</option>
-              <option value="ppo">LLM-TALE PPO</option>
-            </select>
-          </div>
-    
-          <b>Task:</b>
-          <div class="select is-small">   
-            <select id="menu-tasks" onchange="updateVideo()">
-              <option value="putbox">PutBox</option>
-              <option value="peginsert">PegInsert</option>
-              <option value="stackcube">StackCube</option>
-              <option value="pickcube">PickCube</option>
-              <option value="opendrawer">OpenDrawer</option>
-              <option value="takelid">TakeLid</option>
-            </select>
-          </div>
-    
-          <b>Seed:</b>
-          <div class="select is-small">
-            <select id="menu-seeds" onchange="updateVideo()">
-            <option value="1">1</option>
-            <option value="3">3</option>
-            <option value="5">5</option>
-            </select>
-          </div>
-        </center>
-      </div>
-    </div>
-  </div>
-</section>
 
-<section class="section">
-  <div class="container is-max-widescreen">
-    <div class="rows">
-      <div class="rows is-centered">
-        <div class="row is-full-width">
-          <h2 class="title is-3">Real-World Experiments</span></h2>
-        </div>
-      </div>
-      <div class="content has-text-justified">
-        <br/>
-        <p>
-          To assess real-world performance, we evaluate zero-shot transfer of a simulation-trained policy on the ManiSkill <i>PutBox</i> task using a physical setup.
-          The task requires stable picking and collision-free placement, making it a suitable task for evaluating the sim-to-real performance of LLM-TALE.
-          We used a Franka Emika Panda with a Franka gripper, controlled by a Cartesian impedance controller that commands the end-effector pose at 1 kHz.
-          Our method sent end-effector pose commands to the impedance controller at a lower rate.
-          We performed real-time object tracking using a RealSense D435 RGB-D camera.
-          We deployed a policy trained in simulation using LLM-TALE with TD3 on the robot and ran 15 episodes using our method and an LLM-only controller that directly executed LLM-generated plans.
-          Our method achieved a success rate of 93.3% with one failure.
-        </p>
-        
-        <center>
-          <video id="real-video"
-          controls
-          muted
-          autoplay
-          width="80%">
-          <source src="static/videos/putbox/real/recording.mp4"
-                  type="video/mp4">
-          </video>
-        <p>
-          Zero-shot sim-to-real experiment for the <i>PutBox</i> task.
-        </p>
-        </center>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer class="footer">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column">
-        <div class="content has-text-centered">
           <p>
-            Website template borrowed from <a href="https://github.com/nerfies/nerfies.github.io">NeRFies</a> made by the amazing <a href="https://keunhong.com/">Keunhong Park</a>.
           </p>
+
+
+          <center>
+            <div>
+              <img src="static/images/eval.svg" class="interpolation-image" alt="Interpolate start reference image."
+                width="80%" />
+            </div>
+            <video id="sim-video" controls muted autoplay loop width="40%">
+              <source src="static/videos/putbox/td3/state_env_putbox_algo_td3_explo_seed_1/checkpoints/recording.mp4"
+                type="video/mp4">
+            </video>
+            <p>
+              Recordings of the policies trained with LLM-TALE. You can select the algorithm, task and seed to be shown.
+            </p>
+            <b>Algorithm:</b>
+            <div class="select is-small">
+              <select id="menu-algos" onchange="updateVideo()">
+                <option value="td3">LLM-TALE TD3</option>
+                <option value="ppo">LLM-TALE PPO</option>
+              </select>
+            </div>
+
+            <b>Task:</b>
+            <div class="select is-small">
+              <select id="menu-tasks" onchange="updateVideo()">
+                <option value="putbox">PutBox</option>
+                <option value="peginsert">PegInsert</option>
+                <option value="stackcube">StackCube</option>
+                <option value="pickcube">PickCube</option>
+                <option value="opendrawer">OpenDrawer</option>
+                <option value="takelid">TakeLid</option>
+              </select>
+            </div>
+
+            <b>Seed:</b>
+            <div class="select is-small">
+              <select id="menu-seeds" onchange="updateVideo()">
+                <option value="1">1</option>
+                <option value="3">3</option>
+                <option value="5">5</option>
+              </select>
+            </div>
+          </center>
         </div>
       </div>
     </div>
-  </div>
-</footer>
+  </section>
+
+  <section class="section">
+    <div class="container is-max-widescreen">
+      <div class="rows">
+        <div class="rows is-centered">
+          <div class="row is-full-width">
+            <h2 class="title is-3">Real-World Experiments</span></h2>
+          </div>
+        </div>
+        <div class="content has-text-justified">
+          <br />
+          <p>
+            To assess real-world performance, we evaluate zero-shot transfer of a simulation-trained policy on the
+            ManiSkill <i>PutBox</i> task using a physical setup.
+            The task requires stable picking and collision-free placement, making it a suitable task for evaluating the
+            sim-to-real performance of LLM-TALE.
+            We used a Franka Emika Panda with a Franka gripper, controlled by a Cartesian impedance controller that
+            commands the end-effector pose at 1 kHz.
+            Our method sent end-effector pose commands to the impedance controller at a lower rate.
+            We performed real-time object tracking using a RealSense D435 RGB-D camera.
+            We deployed a policy trained in simulation using LLM-TALE with TD3 on the robot and ran 15 episodes using
+            our method and an LLM-only controller that directly executed LLM-generated plans.
+            Our method achieved a success rate of 93.3% with one failure.
+          </p>
+
+          <center>
+            <video id="real-video" controls muted autoplay width="80%">
+              <source src="static/videos/putbox/real/recording.mp4" type="video/mp4">
+            </video>
+            <p>
+              Zero-shot sim-to-real experiment for the <i>PutBox</i> task.
+            </p>
+          </center>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column">
+          <div class="content has-text-centered">
+            <p>
+              Website template borrowed from <a href="https://github.com/nerfies/nerfies.github.io">NeRFies</a> made by
+              the amazing <a href="https://keunhong.com/">Keunhong Park</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
 
 
 </body>
+
 </html>
